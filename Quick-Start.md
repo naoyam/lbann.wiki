@@ -18,4 +18,13 @@ When using `build_lbann_lc.sh`, adjust variable `DISTCONV_DIR` to point to the d
 
 ## System Specific Notes
 
-On Ray, MVAPICH2-GDR should be used instead of Spectrum-MPI due to large performance difference. MVAPICH2-GDR works without the GPU Direct RDMA capability, and includes more advanced optimization for GPU data transfer.
+### Ray
+On Ray, use of MVAPICH2-GDR is currently necessary for should be used instead of Spectrum-MPI due to large performance difference. MVAPICH2-GDR works without the GPU Direct RDMA capability, and includes more advanced optimization for GPU data transfer. MVAPICH2-GDR is available under /usr/workspace/wsb/brain/mvapich2-gdr. Note that the following environment variables must be set:
+
+````
+MV2_USE_CUDA=1
+MV2_USE_GPUDIRECT=0
+MV2_USE_GPUDIRECT_GDRCOPY=0
+LD_PRELOAD=/usr/workspace/wsb/brain/mvapich2-gdr/2.3a/gcc-4.9.3_cuda-8.0_ppc64le/libmpi.so
+````
+
